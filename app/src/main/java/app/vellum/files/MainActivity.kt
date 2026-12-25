@@ -44,6 +44,7 @@ class MainActivity : Activity() {
     private val bgExecutor = Executors.newSingleThreadExecutor()
 
     private var overview: StorageOverview? = null
+    private var lastOverviewScanMs: Long = 0L
     private var currentDir: File? = null
     private var currentCategory: FileCategory? = null
     private var isSearchGlobal = false
@@ -72,7 +73,9 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         updatePermissionBanner()
-        refreshOverview()
+        if (System.currentTimeMillis() - lastOverviewScanMs > 10_000L) {
+            refreshOverview()
+        }
     }
 
     override fun onDestroy() {
@@ -153,6 +156,8 @@ class MainActivity : Activity() {
         )
         binding.browserRecycler.layoutManager = LinearLayoutManager(this)
         binding.browserRecycler.adapter = adapter
+        binding.browserRecycler.setHasFixedSize(true)
+        binding.browserRecycler.setItemViewCacheSize(24)
     }
 
     private fun setupHomeClicks() {
@@ -212,6 +217,7 @@ class MainActivity : Activity() {
             val result = StorageScanner.scanOverview()
             handler.post {
                 overview = result
+                lastOverviewScanMs = System.currentTimeMillis()
                 renderOverview(result)
                 if (binding.browserView.visibility == View.VISIBLE && currentDir == null) {
                     reloadBrowserItems()

@@ -21,6 +21,7 @@ class FileListAdapter(
     private var items: List<FileEntry> = emptyList()
     private var selectedPaths: Set<String> = emptySet()
     private var multiSelectMode: Boolean = false
+    private val tintCache = HashMap<Int, ColorStateList>()
 
     fun submit(newItems: List<FileEntry>, selected: Set<String>, inMultiSelect: Boolean) {
         items = newItems
@@ -58,7 +59,10 @@ class FileListAdapter(
             else -> R.drawable.ic_doc to R.color.vellum_text_muted
         }
         holder.icon.setImageResource(iconRes)
-        holder.icon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, tintRes))
+        val tint = tintCache.getOrPut(tintRes) {
+            ColorStateList.valueOf(ContextCompat.getColor(ctx, tintRes))
+        }
+        holder.icon.imageTintList = tint
 
         val isSelected = entry.path in selectedPaths
         if (multiSelectMode) {
