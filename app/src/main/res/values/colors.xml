@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vellum_primary">#96CFE4</color>
+    <color name="vellum_on_primary">#003543</color>
+    <color name="vellum_secondary">#B4CAD3</color>
+    <color name="vellum_tertiary">#FAB988</color>
+    <color name="vellum_success">#6FB98F</color>
+
+    <color name="vellum_bg">#111415</color>
+    <color name="vellum_scrim">#40111415</color>
+    <color name="glass_pill_fill">#B51D2021</color>
+    <color name="glass_pill_active">#D9354A51</color>
+    <color name="glass_track">#55323536</color>
+
+    <color name="glass_border_top">#599AA8AF</color>
+    <color name="glass_border_bottom">#3340484B</color>
+    <color name="glass_divider">#3340484B</color>
+
+    <color name="vellum_on_surface">#E6E8E9</color>
+    <color name="vellum_on_surface_variant">#B2BBC0</color>
+    <color name="vellum_text_muted">#8A9296</color>
+</resources>

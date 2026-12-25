@@ -1,0 +1,2 @@
+-keep class app.vellum.files.MainActivity { *; }
+-dontwarn kotlin.**
